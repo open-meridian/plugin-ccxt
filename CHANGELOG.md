@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (draft)
+## 0.1.0
 
 The first version: OKX, Bybit, Bitstamp, Deribit, Hyperliquid and Binance's
 public market data through CCXT 4.5.93, each venue off until turned on.
