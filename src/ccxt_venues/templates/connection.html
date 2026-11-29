@@ -1,4 +1,5 @@
 {#- A venue's Connection: the SDK's for a pairs venue (the data role's), for
-    the venue chosen, its choice at the role's vendor_notices block. -#}
+    the venue chosen, its choice on the page head's row (head_actions), so
+    nothing stands between the tabs and the first panel. -#}
 {% extends "meridian/roles/data/pairs/connection.html" %}
-{% block vendor_notices %}{% include "_venue_choice.html" %}{% endblock %}
+{% block head_actions %}{% include "_venue_choice.html" %}{% endblock %}

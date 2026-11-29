@@ -1147,6 +1147,84 @@
    "msg": ""
   }
  },
+ "GET /api/v5/market/ticker?instId=ETH-USDT": {
+  "body": {
+   "code": "0",
+   "data": [
+    {
+     "askPx": "2400.20",
+     "askSz": "0.33",
+     "bidPx": "2400.10",
+     "bidSz": "0.92",
+     "high24h": "2400.15",
+     "instId": "ETH-USDT",
+     "instType": "SPOT",
+     "last": "2400.15",
+     "lastSz": "0.01",
+     "low24h": "2400.15",
+     "open24h": "2400.15",
+     "sodUtc0": "2400.15",
+     "sodUtc8": "2400.15",
+     "ts": "1791633599000",
+     "vol24h": "1",
+     "volCcy24h": "1"
+    }
+   ],
+   "msg": ""
+  }
+ },
+ "GET /api/v5/market/ticker?instId=OLD-USDT": {
+  "body": {
+   "code": "0",
+   "data": [
+    {
+     "askPx": "0.5002",
+     "askSz": "0.33",
+     "bidPx": "0.4998",
+     "bidSz": "0.92",
+     "high24h": "0.5000",
+     "instId": "OLD-USDT",
+     "instType": "SPOT",
+     "last": "0.5000",
+     "lastSz": "0.01",
+     "low24h": "0.5000",
+     "open24h": "0.5000",
+     "sodUtc0": "0.5000",
+     "sodUtc8": "0.5000",
+     "ts": "1791633599000",
+     "vol24h": "1",
+     "volCcy24h": "1"
+    }
+   ],
+   "msg": ""
+  }
+ },
+ "GET /api/v5/market/ticker?instId=PLY-USDT": {
+  "body": {
+   "code": "0",
+   "data": [
+    {
+     "askPx": "1.2350",
+     "askSz": "0.33",
+     "bidPx": "1.2340",
+     "bidSz": "0.92",
+     "high24h": "1.2345",
+     "instId": "PLY-USDT",
+     "instType": "SPOT",
+     "last": "1.2345",
+     "lastSz": "0.01",
+     "low24h": "1.2345",
+     "open24h": "1.2345",
+     "sodUtc0": "1.2345",
+     "sodUtc8": "1.2345",
+     "ts": "1791633599000",
+     "vol24h": "1",
+     "volCcy24h": "1"
+    }
+   ],
+   "msg": ""
+  }
+ },
  "GET /api/v5/market/ticker?instId=TKN-USDT": {
   "body": {
    "code": "0",

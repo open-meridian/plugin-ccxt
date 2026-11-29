@@ -740,6 +740,87 @@
    "time": 1791633599000
   }
  },
+ "GET /v5/market/tickers?category=spot&symbol=ETHUSDT": {
+  "body": {
+   "result": {
+    "category": "spot",
+    "list": [
+     {
+      "ask1Price": "2400.20",
+      "ask1Size": "0.33",
+      "bid1Price": "2400.10",
+      "bid1Size": "0.92",
+      "highPrice24h": "2400.15",
+      "lastPrice": "2400.15",
+      "lowPrice24h": "2400.15",
+      "prevPrice24h": "2400.15",
+      "price24hPcnt": "0",
+      "symbol": "ETHUSDT",
+      "turnover24h": "1",
+      "volume24h": "1"
+     }
+    ]
+   },
+   "retCode": 0,
+   "retExtInfo": {},
+   "retMsg": "OK",
+   "time": 1791633599000
+  }
+ },
+ "GET /v5/market/tickers?category=spot&symbol=OLDUSDT": {
+  "body": {
+   "result": {
+    "category": "spot",
+    "list": [
+     {
+      "ask1Price": "0.5002",
+      "ask1Size": "0.33",
+      "bid1Price": "0.4998",
+      "bid1Size": "0.92",
+      "highPrice24h": "0.5000",
+      "lastPrice": "0.5000",
+      "lowPrice24h": "0.5000",
+      "prevPrice24h": "0.5000",
+      "price24hPcnt": "0",
+      "symbol": "OLDUSDT",
+      "turnover24h": "1",
+      "volume24h": "1"
+     }
+    ]
+   },
+   "retCode": 0,
+   "retExtInfo": {},
+   "retMsg": "OK",
+   "time": 1791633599000
+  }
+ },
+ "GET /v5/market/tickers?category=spot&symbol=PLYUSDT": {
+  "body": {
+   "result": {
+    "category": "spot",
+    "list": [
+     {
+      "ask1Price": "1.2350",
+      "ask1Size": "0.33",
+      "bid1Price": "1.2340",
+      "bid1Size": "0.92",
+      "highPrice24h": "1.2345",
+      "lastPrice": "1.2345",
+      "lowPrice24h": "1.2345",
+      "prevPrice24h": "1.2345",
+      "price24hPcnt": "0",
+      "symbol": "PLYUSDT",
+      "turnover24h": "1",
+      "volume24h": "1"
+     }
+    ]
+   },
+   "retCode": 0,
+   "retExtInfo": {},
+   "retMsg": "OK",
+   "time": 1791633599000
+  }
+ },
  "GET /v5/market/tickers?category=spot&symbol=TKNUSDT": {
   "body": {
    "result": {

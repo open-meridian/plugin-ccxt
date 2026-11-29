@@ -1,9 +1,13 @@
-{#- Which venue a page shows: a plain form, so it works without the kit and
-    fits a phone's width; the page shows the venue chosen, or the first one on. -#}
-<form method="get" class="filters" aria-label="Venue">
-<label class="field">Venue <select name="venue">
+{#- Which venue a page shows, on the page head's own row: a plain form, so it
+    works without the kit, and no notice of its own; a venue off says so in
+    its option and in the choice's title. The form is empty and its controls
+    stand in the head's actions row themselves, tied to it by `form`, so the
+    row lays them out on one line (it never wraps); the label is for a
+    screen reader. No `data-om-action`: the kit leaves it on the page when
+    the dashboard frames it. -#}
+<form id="venue-choice" method="get" class="inline" aria-label="Venue"></form>
+<label for="venue-select" class="visually-hidden">Venue</label>
+<select id="venue-select" name="venue" form="venue-choice"{% if not on %} title="{{ name }} is off: it answers nothing until a deployment admin turns it on in Settings."{% endif %}>
 {% for each in choices %}<option value="{{ each.id }}"{% if each.id == chosen %} selected{% endif %}>{{ each.name }}{{ "" if each.on else " (off)" }}</option>{% endfor %}
-</select></label>
-<button type="submit">Show</button>
-</form>
-{% if not on %}<div class="notice info" role="status">{{ name }} is off: it answers nothing until a deployment admin turns it on in Settings.</div>{% endif %}
+</select>
+<button type="submit" form="venue-choice">Show</button>

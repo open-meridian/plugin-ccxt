@@ -76,3 +76,49 @@ def test_a_tool_is_refused_below_manage() -> None:
     client = _client()
     for name in PATHS:
         assert client.call_tool(name, level="read").status == 403
+
+
+#: The notices the SDK's shared Connection page draws itself on sample data:
+#: its sample-data and key notices. Sample data answers every request, so no
+#: error the source answered is drawn.
+SDK_NOTICES = {"info": ("Sample data:", "No key yet")}
+
+
+def test_the_connection_page_adds_nothing_between_the_tabs_and_its_first_panel() -> None:
+    client = _client()
+    for venue in ("okx", "binance"):
+        text = client.get("/", "admin", venue=venue).text
+        head, after = text.split("</header>", 1)
+        between = re.sub(
+            r"<nav class=\"tabs\".*?</nav>",
+            "",
+            after.split('<section class="panel">', 1)[0],
+            flags=re.S,
+        )
+        assert "<form" not in between, venue
+        notices = re.findall(r'<div class="notice ?([a-z]*)"[^>]*>(.*?)</div>', between, re.S)
+        assert all(
+            kind in SDK_NOTICES and text.strip().startswith(SDK_NOTICES[kind])
+            for kind, text in notices
+        ), (venue, notices)
+        assert not any("is off" in text for _, text in notices), venue
+        on_the_head = re.search(r'<select [^>]*name="venue"', head)
+        assert on_the_head, "the venue is chosen on the page head's line"
+
+
+def test_the_venue_choice_is_one_row_of_the_page_heads_actions() -> None:
+    """The choice's controls stand in the head's actions row themselves, tied
+    to an empty inline form, and its label is for a screen reader: the head
+    stays one row, at every width."""
+    client = _client()
+    for path in ("/", "/datasets"):
+        head = client.get(path, "admin", venue="binance").text.split("</header>", 1)[0]
+        actions = head.split('<div class="actions">', 1)[1]
+        assert re.search(r'<form id="venue-choice" method="get" class="inline"[^>]*></form>',
+                         actions), path  # fmt: skip
+        assert re.search(r'<label for="venue-select" class="visually-hidden">Venue</label>',
+                         actions), path  # fmt: skip
+        assert re.search(r'<select id="venue-select" name="venue" form="venue-choice"', actions)
+        assert re.search(r'<button type="submit" form="venue-choice">Show</button>', actions)
+        assert "Binance (off)" in actions and "Binance is off" in actions
+        assert "<br" not in actions and "notice" not in actions, path

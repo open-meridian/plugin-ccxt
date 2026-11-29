@@ -215,6 +215,15 @@
  "GET /api/v2/public/ticker?instrument_name=BTC_USDC": {
   "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"timestamp\":1791633599000,\"state\":\"open\",\"stats\":{\"volume\":1,\"price_change\":0,\"low\":62006.75,\"high\":62006.75},\"open_interest\":0,\"min_price\":1,\"max_price\":100000,\"mark_price\":62006.75,\"last_price\":62006.75,\"instrument_name\":\"BTC_USDC\",\"index_price\":62006.75,\"estimated_delivery_price\":62006.75,\"best_bid_price\":62007.1,\"best_bid_amount\":0.92,\"best_ask_price\":62007.4,\"best_ask_amount\":0.33},\"usIn\":1,\"usOut\":2,\"usDiff\":1,\"testnet\":false}"
  },
+ "GET /api/v2/public/ticker?instrument_name=ETH_USDC": {
+  "body": "{\"jsonrpc\": \"2.0\", \"result\": {\"timestamp\": 1791633599000, \"state\": \"open\", \"stats\": {\"volume\": 1, \"price_change\": 0, \"low\": 2400.15, \"high\": 2400.15}, \"open_interest\": 0, \"min_price\": 0.0001, \"max_price\": 100000, \"mark_price\": 2400.15, \"last_price\": 2400.15, \"instrument_name\": \"ETH_USDC\", \"index_price\": 2400.15, \"estimated_delivery_price\": 2400.15, \"best_bid_price\": 2400.1, \"best_bid_amount\": 0.92, \"best_ask_price\": 2400.2, \"best_ask_amount\": 0.33}, \"usIn\": 1, \"usOut\": 2, \"usDiff\": 1, \"testnet\": false}"
+ },
+ "GET /api/v2/public/ticker?instrument_name=OLD_USDC": {
+  "body": "{\"jsonrpc\": \"2.0\", \"result\": {\"timestamp\": 1791633599000, \"state\": \"open\", \"stats\": {\"volume\": 1, \"price_change\": 0, \"low\": 0.5, \"high\": 0.5}, \"open_interest\": 0, \"min_price\": 0.0001, \"max_price\": 100000, \"mark_price\": 0.5, \"last_price\": 0.5, \"instrument_name\": \"OLD_USDC\", \"index_price\": 0.5, \"estimated_delivery_price\": 0.5, \"best_bid_price\": 0.4998, \"best_bid_amount\": 0.92, \"best_ask_price\": 0.5002, \"best_ask_amount\": 0.33}, \"usIn\": 1, \"usOut\": 2, \"usDiff\": 1, \"testnet\": false}"
+ },
+ "GET /api/v2/public/ticker?instrument_name=PLY_USDC": {
+  "body": "{\"jsonrpc\": \"2.0\", \"result\": {\"timestamp\": 1791633599000, \"state\": \"open\", \"stats\": {\"volume\": 1, \"price_change\": 0, \"low\": 1.2345, \"high\": 1.2345}, \"open_interest\": 0, \"min_price\": 0.0001, \"max_price\": 100000, \"mark_price\": 1.2345, \"last_price\": 1.2345, \"instrument_name\": \"PLY_USDC\", \"index_price\": 1.2345, \"estimated_delivery_price\": 1.2345, \"best_bid_price\": 1.234, \"best_bid_amount\": 0.92, \"best_ask_price\": 1.235, \"best_ask_amount\": 0.33}, \"usIn\": 1, \"usOut\": 2, \"usDiff\": 1, \"testnet\": false}"
+ },
  "GET /api/v2/public/ticker?instrument_name=TKN_USDC": {
   "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"timestamp\":1791633599000,\"state\":\"open\",\"stats\":{\"volume\":1,\"price_change\":0,\"low\":0.000012345678901234,\"high\":0.000012345678901234},\"open_interest\":0,\"min_price\":1,\"max_price\":100000,\"mark_price\":0.000012345678901234,\"last_price\":0.000012345678901234,\"instrument_name\":\"TKN_USDC\",\"index_price\":0.000012345678901234,\"estimated_delivery_price\":0.000012345678901234,\"best_bid_price\":0.000012345678901,\"best_bid_amount\":0.92,\"best_ask_price\":0,\"best_ask_amount\":0},\"usIn\":1,\"usOut\":2,\"usDiff\":1,\"testnet\":false}"
  }
