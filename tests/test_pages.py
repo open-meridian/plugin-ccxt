@@ -102,7 +102,8 @@ def test_the_connection_page_adds_nothing_between_the_tabs_and_its_first_panel()
             for kind, text in notices
         ), (venue, notices)
         assert not any("is off" in text for _, text in notices), venue
-        assert '<select name="venue"' in head, "the venue is chosen on the page head's line"
+        on_the_head = re.search(r'<select [^>]*name="venue"', head)
+        assert on_the_head, "the venue is chosen on the page head's line"
 
 
 def test_the_venue_choice_is_one_row_of_the_page_heads_actions() -> None:

@@ -943,6 +943,81 @@
    "weightedAvgPrice": "61988.9"
   }
  },
+ "GET /api/v3/ticker/24hr?symbol=ETHUSDT": {
+  "body": {
+   "askPrice": "2400.20",
+   "askQty": "0.33",
+   "bidPrice": "2400.10",
+   "bidQty": "0.92",
+   "closeTime": 1791633599000,
+   "count": 2,
+   "firstId": 1,
+   "highPrice": "2400.15",
+   "lastId": 2,
+   "lastPrice": "2400.15",
+   "lastQty": "0.01",
+   "lowPrice": "2400.15",
+   "openPrice": "2400.15",
+   "openTime": 1791547199000,
+   "prevClosePrice": "2400.15",
+   "priceChange": "0",
+   "priceChangePercent": "0",
+   "quoteVolume": "1",
+   "symbol": "ETHUSDT",
+   "volume": "1",
+   "weightedAvgPrice": "2400.15"
+  }
+ },
+ "GET /api/v3/ticker/24hr?symbol=OLDUSDT": {
+  "body": {
+   "askPrice": "0.5002",
+   "askQty": "0.33",
+   "bidPrice": "0.4998",
+   "bidQty": "0.92",
+   "closeTime": 1791633599000,
+   "count": 2,
+   "firstId": 1,
+   "highPrice": "0.5000",
+   "lastId": 2,
+   "lastPrice": "0.5000",
+   "lastQty": "0.01",
+   "lowPrice": "0.5000",
+   "openPrice": "0.5000",
+   "openTime": 1791547199000,
+   "prevClosePrice": "0.5000",
+   "priceChange": "0",
+   "priceChangePercent": "0",
+   "quoteVolume": "1",
+   "symbol": "OLDUSDT",
+   "volume": "1",
+   "weightedAvgPrice": "0.5000"
+  }
+ },
+ "GET /api/v3/ticker/24hr?symbol=PLYUSDT": {
+  "body": {
+   "askPrice": "1.2350",
+   "askQty": "0.33",
+   "bidPrice": "1.2340",
+   "bidQty": "0.92",
+   "closeTime": 1791633599000,
+   "count": 2,
+   "firstId": 1,
+   "highPrice": "1.2345",
+   "lastId": 2,
+   "lastPrice": "1.2345",
+   "lastQty": "0.01",
+   "lowPrice": "1.2345",
+   "openPrice": "1.2345",
+   "openTime": 1791547199000,
+   "prevClosePrice": "1.2345",
+   "priceChange": "0",
+   "priceChangePercent": "0",
+   "quoteVolume": "1",
+   "symbol": "PLYUSDT",
+   "volume": "1",
+   "weightedAvgPrice": "1.2345"
+  }
+ },
  "GET /api/v3/ticker/24hr?symbol=TKNUSDT": {
   "body": {
    "askPrice": "0.00000000",

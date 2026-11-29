@@ -642,6 +642,74 @@
    "vwap": "62006.75"
   }
  },
+ "GET /api/v2/ticker/ethusd/": {
+  "body": {
+   "ask": "2400.20",
+   "bid": "2400.10",
+   "high": "2400.15",
+   "last": "2400.15",
+   "low": "2400.15",
+   "open": "2400.15",
+   "open_24": "2400.15",
+   "pair": "x",
+   "percent_change_24": "0",
+   "side": "0",
+   "timestamp": "1791633599",
+   "volume": "1",
+   "vwap": "2400.15"
+  }
+ },
+ "GET /api/v2/ticker/eurusd/": {
+  "body": {
+   "ask": "1.0851",
+   "bid": "1.0849",
+   "high": "1.0850",
+   "last": "1.0850",
+   "low": "1.0850",
+   "open": "1.0850",
+   "open_24": "1.0850",
+   "pair": "x",
+   "percent_change_24": "0",
+   "side": "0",
+   "timestamp": "1791633599",
+   "volume": "1",
+   "vwap": "1.0850"
+  }
+ },
+ "GET /api/v2/ticker/oldusd/": {
+  "body": {
+   "ask": "0.5002",
+   "bid": "0.4998",
+   "high": "0.5000",
+   "last": "0.5000",
+   "low": "0.5000",
+   "open": "0.5000",
+   "open_24": "0.5000",
+   "pair": "x",
+   "percent_change_24": "0",
+   "side": "0",
+   "timestamp": "1791633599",
+   "volume": "1",
+   "vwap": "0.5000"
+  }
+ },
+ "GET /api/v2/ticker/plyusd/": {
+  "body": {
+   "ask": "1.2350",
+   "bid": "1.2340",
+   "high": "1.2345",
+   "last": "1.2345",
+   "low": "1.2345",
+   "open": "1.2345",
+   "open_24": "1.2345",
+   "pair": "x",
+   "percent_change_24": "0",
+   "side": "0",
+   "timestamp": "1791633599",
+   "volume": "1",
+   "vwap": "1.2345"
+  }
+ },
  "GET /api/v2/ticker/tknusd/": {
   "body": {
    "ask": "",
