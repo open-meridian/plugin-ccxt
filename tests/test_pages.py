@@ -76,3 +76,24 @@ def test_a_tool_is_refused_below_manage() -> None:
     client = _client()
     for name in PATHS:
         assert client.call_tool(name, level="read").status == 403
+
+
+#: The notices the SDK's shared Connection page draws itself.
+SDK_NOTICES = ("Sample data:", "No key yet")
+
+
+def test_the_connection_page_adds_nothing_between_the_tabs_and_its_first_panel() -> None:
+    client = _client()
+    for venue in ("okx", "binance"):
+        text = client.get("/", "admin", venue=venue).text
+        head, after = text.split("</header>", 1)
+        between = re.sub(
+            r"<nav class=\"tabs\".*?</nav>",
+            "",
+            after.split('<section class="panel">', 1)[0],
+            flags=re.S,
+        )
+        assert "<form" not in between, venue
+        notices = re.findall(r'<div class="notice[^"]*"[^>]*>(.*?)</div>', between, re.S)
+        assert all(n.strip().startswith(SDK_NOTICES) for n in notices), (venue, notices)
+        assert '<select name="venue"' in head, "the venue is chosen on the page head's line"
