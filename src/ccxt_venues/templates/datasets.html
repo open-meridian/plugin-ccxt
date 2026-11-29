@@ -1,4 +1,4 @@
 {#- A venue's Datasets: the SDK's for a pairs venue (the data role's), for
-    the venue chosen, its choice at the role's vendor_notices block. -#}
+    the venue chosen, its choice on the page head's row, as on Connection. -#}
 {% extends "meridian/roles/data/pairs/datasets.html" %}
-{% block vendor_notices %}{% include "_venue_choice.html" %}{% endblock %}
+{% block head_actions %}{% include "_venue_choice.html" %}{% endblock %}

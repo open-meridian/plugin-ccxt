@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Connection and Datasets: the venue picker sits on the page head's row, and a venue off says so in its option, so the page fits one screen.
+- Tests: the Connection page adds nothing between its tabs and its first panel.
+
 ## 0.1.0
 
 The first version: OKX, Bybit, Bitstamp, Deribit, Hyperliquid and Binance's
