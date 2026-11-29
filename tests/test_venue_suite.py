@@ -8,11 +8,14 @@ call ever leaving the process."""
 from __future__ import annotations
 
 import ast
+import tempfile
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 import pytest
+from meridian.edge import RawStore
 from meridian.operations import as_decimal
 from meridian.plugin.v1 import operations_pb2 as ops
 from meridian.roles.data import pairs
@@ -25,6 +28,9 @@ from meridian.roles.data.testing import (
 from meridian.suites import ANSWERED_BY_SDK, Recorder, names, run
 
 from ccxt_venues.market import CcxtMarket, NotOffered
+from ccxt_venues.preview import NOW_NS, worked
+from ccxt_venues.transport import Replay, made
+from ccxt_venues.venues import VENUES
 
 import venue_cases
 
@@ -150,6 +156,36 @@ async def test_no_call_leaves_the_process(venue: str) -> None:
     assert isinstance(market, CcxtMarket)
     replay = market.exchange.session.get_adapter("https://x")
     assert replay.asked and not replay.missed
+
+
+@pytest.mark.parametrize("venue", [v.id for v in VENUES])
+def test_sample_data_answers_every_ticker_the_plugin_can_ask(venue: str) -> None:
+    """On sample data, every market a venue lists has its ticker or book
+    answered: no live request the plugin can make goes unanswered."""
+    entry = next(v for v in VENUES if v.id == venue)
+    replay = Replay.synthetic(venue)
+    exchange = made(venue, entry.options, RawStore(Path(tempfile.mkdtemp())), replay=replay,
+                    clock_ns=lambda: NOW_NS)  # fmt: skip
+    market = CcxtMarket(entry, exchange, "synthetic", clock_ns=lambda: NOW_NS)
+    listed = market.listing()
+    for product in (p.product for p in listed):
+        for read in (market.last, market.top):
+            try:
+                read(product)
+            except NotOffered:
+                continue
+    assert listed and replay.asked and not replay.missed, replay.missed
+
+
+async def test_the_sample_data_deployment_draws_no_error_for_any_venue() -> None:
+    """With every venue on, the lake's wants answered on sample data leave no
+    request unanswered, so no venue's page draws an error."""
+    lake, _ = await worked(on=frozenset(v.id for v in VENUES))
+    for venue, feed in lake.feeds.items():
+        market = feed.market
+        assert isinstance(market, CcxtMarket)
+        replay = market.exchange.session.get_adapter("https://x")
+        assert not replay.missed, (venue, replay.missed)
 
 
 def test_no_float_reaches_the_conversion() -> None:
