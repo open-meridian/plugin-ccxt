@@ -78,8 +78,9 @@ def test_a_tool_is_refused_below_manage() -> None:
         assert client.call_tool(name, level="read").status == 403
 
 
-#: The notices the SDK's shared Connection page draws itself.
-SDK_NOTICES = ("Sample data:", "No key yet")
+#: The notices the SDK's shared Connection page draws itself, by kind: its
+#: sample-data and key notices, and the last error the source answered.
+SDK_NOTICES = {"info": ("Sample data:", "No key yet"), "bad": ("",)}
 
 
 def test_the_connection_page_adds_nothing_between_the_tabs_and_its_first_panel() -> None:
@@ -94,6 +95,10 @@ def test_the_connection_page_adds_nothing_between_the_tabs_and_its_first_panel()
             flags=re.S,
         )
         assert "<form" not in between, venue
-        notices = re.findall(r'<div class="notice[^"]*"[^>]*>(.*?)</div>', between, re.S)
-        assert all(n.strip().startswith(SDK_NOTICES) for n in notices), (venue, notices)
+        notices = re.findall(r'<div class="notice ?([a-z]*)"[^>]*>(.*?)</div>', between, re.S)
+        assert all(
+            kind in SDK_NOTICES and text.strip().startswith(SDK_NOTICES[kind])
+            for kind, text in notices
+        ), (venue, notices)
+        assert not any("is off" in text for _, text in notices), venue
         assert '<select name="venue"' in head, "the venue is chosen on the page head's line"
