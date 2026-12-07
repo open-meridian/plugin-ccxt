@@ -199,7 +199,7 @@ class Reader:
         if path == "/prices":
             asked = {"subjects": [meridian.SubjectRef(entity_id=s) for s in query["subject"]]}
             if one("dataset"):
-                asked["sources"] = SourceChoice(named=[one("dataset")])
+                asked["sources"] = SourceChoice(named_datasets=[one("dataset")])
             if one("kind"):
                 asked["kinds"] = [one("kind")]
             if one("date"):
