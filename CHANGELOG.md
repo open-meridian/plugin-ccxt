@@ -1,13 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
+
+SDK 0.38.0, contract 31: runs on a core of contract 31, which refuses older plugins.
 
 - Connection and Datasets: the venue picker sits on the page head's row, and a venue off says so in its option, so the page fits one screen.
 - Connection and Datasets: the venue choice lays out on one line of the page head's row.
 - Sample data answers every listed market's ticker, so no error is drawn on a sample-data deployment.
 - Tests: the Connection page adds nothing between its tabs and its first panel.
-
-## 0.1.0
 
 The first version: OKX, Bybit, Bitstamp, Deribit, Hyperliquid and Binance's
 public market data through CCXT 4.5.93, each venue off until turned on.
